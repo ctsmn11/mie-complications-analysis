@@ -1,0 +1,41 @@
+# ── Dataset (patient data — not distributable, GDPR) ──────────────
+*.xlsx
+*.xls
+*.csv
+
+# ── Thesis documents ───────────────────────────────────────────────
+*.docx
+*.pdf
+~$*.docx
+
+# ── R session artifacts ────────────────────────────────────────────
+.RData
+.Rhistory
+.Rproj.user/
+*.Rproj
+
+# ── Generated plots and output ────────────────────────────────────
+Rplot*.png
+Rplots.pdf
+*.html
+*.txt
+
+# ── Original exploratory scripts (superseded by analysis_clean.R) ─
+1.R
+2.R
+3.R
+4.R
+5.R
+analisi sui dati.R
+severe_complication.R
+overall_complication.R
+CD_complications.R
+binary.R
+multinomial.R
+optimization.R
+optimization2.R
+optimization3.R
+ottimizzazione.R
+
+# ── Claude Code internal files ─────────────────────────────────────
+CLAUDE.md
