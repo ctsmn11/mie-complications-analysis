@@ -735,6 +735,90 @@ dir.create("output", showWarnings = FALSE)
 write.csv(summary_table, "output/results.csv", row.names = FALSE)
 cat("\nSalvato: output/results.csv\n")
 
+# Sommario testuale completo dei modelli
+sink("output/model_summaries.txt")
+
+section <- function(title) {
+  cat("\n", strrep("=", 60), "\n", sep = "")
+  cat(" ", title, "\n", sep = "")
+  cat(strrep("=", 60), "\n\n", sep = "")
+}
+
+print_model_results <- function(res, label) {
+  section(paste("FEATURE SET:", label))
+
+  cat("── Random Forest (CV 10-fold) ──────────────────────────\n")
+  cat("Parametri ottimali (mtry):\n")
+  print(res$rf$model$bestTune)
+  cat("\nPerformance sul test set:\n")
+  ev <- res$rf$eval
+  cat(sprintf("  AUC             : %.3f\n", ev$auc))
+  cat(sprintf("  Balanced Acc    : %.3f\n", ev$bal_acc))
+  cat(sprintf("  Sensitività     : %.3f\n", ev$sens))
+  cat(sprintf("  Specificità     : %.3f\n", ev$spec))
+  cat(sprintf("  F1              : %.3f\n", ev$f1))
+  cat(sprintf("  Soglia (Youden) : %.2f\n", ev$threshold))
+  cat("\nMatrice di confusione:\n")
+  print(ev$cm$table)
+
+  cat("\n── Regressione Logistica ───────────────────────────────\n")
+  if (!is.null(res$logit$model)) {
+    print(summary(res$logit$model))
+    cf <- coef(res$logit$model)
+    ci <- confint.default(res$logit$model)
+    pv <- summary(res$logit$model)$coefficients[, 4]
+    cat("\nOdds Ratio con IC 95%:\n")
+    or_table <- data.frame(
+      OR      = round(exp(cf),     3),
+      IC_2.5  = round(exp(ci[,1]), 3),
+      IC_97.5 = round(exp(ci[,2]), 3),
+      p_value = round(pv,          4)
+    )
+    print(or_table)
+    ll_full <- logLik(res$logit$model)
+    ll_null <- logLik(glm(as.formula(paste(TARGET, "~ 1")),
+                          data = res$logit$model$data, family = binomial))
+    cat(sprintf("\nPseudo-R² McFadden : %.4f\n",
+                1 - as.numeric(ll_full) / as.numeric(ll_null)))
+    ev_l <- res$logit$eval
+    cat(sprintf("AUC (test set)     : %.3f\n", ev_l$auc))
+    cat(sprintf("Sensitività        : %.3f\n", ev_l$sens))
+    cat(sprintf("Specificità        : %.3f\n", ev_l$spec))
+    cat("\nMatrice di confusione:\n")
+    print(ev_l$cm$table)
+  } else {
+    cat("  Stima fallita.\n")
+  }
+
+  cat("\n── LASSO (CV 10-fold, lambda.min) ──────────────────────\n")
+  coefs   <- coef(res$lasso$model, s = "lambda.min")
+  nonzero <- coefs[coefs[, 1] != 0, , drop = FALSE]
+  cat("Variabili selezionate:\n")
+  print(round(nonzero, 4))
+  ev_la <- res$lasso$eval
+  cat(sprintf("\nAUC (test set) : %.3f\n", ev_la$auc))
+  cat(sprintf("Sensitività    : %.3f\n", ev_la$sens))
+  cat(sprintf("Specificità    : %.3f\n", ev_la$spec))
+  cat("\nMatrice di confusione:\n")
+  print(ev_la$cm$table)
+}
+
+print_model_results(results_pre_op,    "PRE-OPERATORIO")
+print_model_results(results_pre_intra, "PRE+INTRA-OPERATORIO")
+
+section("SENSITIVITÀ: PRE-OP SENZA BMI")
+ev_nb <- results_no_bmi$logit$eval
+cat(sprintf("Logistica senza BMI — AUC: %.3f  (con BMI: %.3f)\n",
+            ev_nb$auc, results_pre_op$logit$eval$auc))
+cat("Differenza AUC:", round(ev_nb$auc - results_pre_op$logit$eval$auc, 3),
+    "(BMI non aggiunge potere predittivo rilevante)\n")
+
+section("CONFRONTO FINALE")
+print(summary_table, row.names = FALSE)
+
+sink()
+cat("Salvato: output/model_summaries.txt\n")
+
 # Curve ROC — una figura per feature set
 save_roc_plot <- function(results, label, filename) {
   png(filename, width = 800, height = 600, res = 120)

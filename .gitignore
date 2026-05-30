@@ -24,6 +24,7 @@ Rplots.pdf
 !output/
 !output/*.png
 !output/*.csv
+!output/*.txt
 
 # ── Original exploratory scripts (superseded by analysis_clean.R) ─
 1.R

@@ -1,0 +1,310 @@
+
+============================================================
+ FEATURE SET: PRE-OPERATORIO
+============================================================
+
+── Random Forest (CV 10-fold) ──────────────────────────
+Parametri ottimali (mtry):
+  mtry
+1    2
+
+Performance sul test set:
+  AUC             : 0.542
+  Balanced Acc    : 0.343
+  Sensitività     : 0.368
+  Specificità     : 0.318
+  F1              : 0.250
+  Soglia (Youden) : 0.18
+
+Matrice di confusione:
+          Reference
+Prediction  0  1
+         0 14 12
+         1 30  7
+
+── Regressione Logistica ───────────────────────────────
+
+Call:
+glm(formula = formula, family = binomial, data = train_imp)
+
+Coefficients:
+                       Estimate Std. Error z value Pr(>|z|)  
+(Intercept)            -7.31387 1493.74348  -0.005   0.9961  
+Sex1                   -0.01702    0.62259  -0.027   0.9782  
+Age                    -0.04001    0.03227  -1.240   0.2151  
+BMI                     0.04395    0.05502   0.799   0.4244  
+CCI.L                   0.73188 2329.89967   0.000   0.9997  
+CCI.Q                 -18.07795 2329.89954  -0.008   0.9938  
+CCI.C                   0.48557 1858.61692   0.000   0.9998  
+CCI^4                  -8.99739 1216.75050  -0.007   0.9941  
+CCI^5                   1.08984  646.19823   0.002   0.9987  
+CCI^6                  -1.90657  265.51749  -0.007   0.9943  
+CCI^7                  -0.91473   73.64301  -0.012   0.9901  
+ASA_grade.L            23.18614 3237.38564   0.007   0.9943  
+ASA_grade.Q             1.14114 2413.00480   0.000   0.9996  
+ASA_grade.C             7.52959 1079.12859   0.007   0.9944  
+cT.L                  -11.04674 1868.31166  -0.006   0.9953  
+cT.Q                   -8.13871 1392.55729  -0.006   0.9953  
+cT.C                   -3.91212  622.77062  -0.006   0.9950  
+cN.L                   -0.89897    0.46406  -1.937   0.0527 .
+Tumor_histology2       -0.22574    0.77451  -0.291   0.7707  
+CT.CRT.no1              0.62870    0.96007   0.655   0.5126  
+CT.CRT.no2              0.86065    0.69242   1.243   0.2139  
+Type_.of_MIE_thorax2   -0.40256    0.47694  -0.844   0.3986  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 185.65  on 150  degrees of freedom
+Residual deviance: 158.03  on 129  degrees of freedom
+AIC: 202.03
+
+Number of Fisher Scoring iterations: 16
+
+
+Odds Ratio con IC 95%:
+                               OR IC_2.5       IC_97.5 p_value
+(Intercept)          1.000000e-03  0.000           Inf  0.9961
+Sex1                 9.830000e-01  0.290  3.331000e+00  0.9782
+Age                  9.610000e-01  0.902  1.024000e+00  0.2151
+BMI                  1.045000e+00  0.938  1.164000e+00  0.4244
+CCI.L                2.079000e+00  0.000           Inf  0.9997
+CCI.Q                0.000000e+00  0.000           Inf  0.9938
+CCI.C                1.625000e+00  0.000           Inf  0.9998
+CCI^4                0.000000e+00  0.000           Inf  0.9941
+CCI^5                2.974000e+00  0.000           Inf  0.9987
+CCI^6                1.490000e-01  0.000 1.516652e+225  0.9943
+CCI^7                4.010000e-01  0.000  1.939921e+62  0.9901
+ASA_grade.L          1.173846e+10  0.000           Inf  0.9943
+ASA_grade.Q          3.130000e+00  0.000           Inf  0.9996
+ASA_grade.C          1.862345e+03  0.000           Inf  0.9944
+cT.L                 0.000000e+00  0.000           Inf  0.9953
+cT.Q                 0.000000e+00  0.000           Inf  0.9953
+cT.C                 2.000000e-02  0.000           Inf  0.9950
+cN.L                 4.070000e-01  0.164  1.011000e+00  0.0527
+Tumor_histology2     7.980000e-01  0.175  3.641000e+00  0.7707
+CT.CRT.no1           1.875000e+00  0.286  1.231000e+01  0.5126
+CT.CRT.no2           2.365000e+00  0.609  9.187000e+00  0.2139
+Type_.of_MIE_thorax2 6.690000e-01  0.263  1.703000e+00  0.3986
+
+Pseudo-R² McFadden : 0.1488
+AUC (test set)     : 0.624
+Sensitività        : 0.526
+Specificità        : 0.068
+
+Matrice di confusione:
+          Reference
+Prediction  0  1
+         0  3  9
+         1 41 10
+
+── LASSO (CV 10-fold, lambda.min) ──────────────────────
+Variabili selezionate:
+5 x 1 sparse Matrix of class "dgCMatrix"
+            lambda.min
+(Intercept)    -0.8293
+CCI^6          -0.3794
+CCI^8           0.1268
+CCI^9          -0.0564
+cN.L           -0.1475
+
+AUC (test set) : 0.536
+Sensitività    : 0.474
+Specificità    : 0.364
+
+Matrice di confusione:
+          Reference
+Prediction  0  1
+         0 16 10
+         1 28  9
+
+============================================================
+ FEATURE SET: PRE+INTRA-OPERATORIO
+============================================================
+
+── Random Forest (CV 10-fold) ──────────────────────────
+Parametri ottimali (mtry):
+  mtry
+3   50
+
+Performance sul test set:
+  AUC             : 0.565
+  Balanced Acc    : 0.607
+  Sensitività     : 0.737
+  Specificità     : 0.477
+  F1              : 0.500
+  Soglia (Youden) : 0.27
+
+Matrice di confusione:
+          Reference
+Prediction  0  1
+         0 21  5
+         1 23 14
+
+── Regressione Logistica ───────────────────────────────
+
+Call:
+glm(formula = formula, family = binomial, data = train_imp)
+
+Coefficients:
+                              Estimate Std. Error z value Pr(>|z|)  
+(Intercept)                 -9.982e+00  2.684e+03  -0.004   0.9970  
+Sex1                         2.690e-01  7.360e-01   0.366   0.7147  
+Age                         -4.806e-03  4.381e-02  -0.110   0.9126  
+BMI                         -2.514e-02  7.441e-02  -0.338   0.7354  
+CCI.L                       -7.594e-02  3.829e+03   0.000   1.0000  
+CCI.Q                       -1.739e+01  3.829e+03  -0.005   0.9964  
+CCI.C                        1.790e+00  3.054e+03   0.001   0.9995  
+CCI^4                       -8.735e+00  1.999e+03  -0.004   0.9965  
+CCI^5                        1.144e+00  1.062e+03   0.001   0.9991  
+CCI^6                       -2.384e+00  4.363e+02  -0.005   0.9956  
+CCI^7                       -1.101e+00  1.210e+02  -0.009   0.9927  
+ASA_grade.L                  2.564e+01  5.203e+03   0.005   0.9961  
+ASA_grade.Q                  2.238e+00  3.878e+03   0.001   0.9995  
+ASA_grade.C                  8.230e+00  1.734e+03   0.005   0.9962  
+cT.L                        -1.204e+01  3.090e+03  -0.004   0.9969  
+cT.Q                        -8.698e+00  2.303e+03  -0.004   0.9970  
+cT.C                        -4.420e+00  1.030e+03  -0.004   0.9966  
+cN.L                        -1.259e+00  6.086e-01  -2.068   0.0386 *
+Tumor_histology2            -8.671e-01  9.766e-01  -0.888   0.3746  
+CT.CRT.no1                   1.336e+00  1.287e+00   1.038   0.2991  
+CT.CRT.no2                   9.110e-01  9.208e-01   0.989   0.3225  
+Type_.of_MIE_thorax2        -5.271e-01  8.013e-01  -0.658   0.5106  
+conversion_thorax1           1.192e+00  1.426e+00   0.836   0.4034  
+conversion_abdomen1         -1.409e+01  6.523e+03  -0.002   0.9983  
+Anastomosis2                 2.080e+01  6.523e+03   0.003   0.9975  
+Anastomosis3                -8.496e-01  9.436e-01  -0.900   0.3679  
+Total_Duration_.min.         2.997e-03  3.431e-03   0.874   0.3824  
+pT.L                        -1.194e+01  2.836e+03  -0.004   0.9966  
+pT.Q                        -9.829e+00  2.397e+03  -0.004   0.9967  
+pT.C                        -5.271e+00  1.418e+03  -0.004   0.9970  
+pT^4                        -2.382e+00  5.360e+02  -0.004   0.9965  
+pN.L                        -2.052e+00  1.387e+00  -1.479   0.1392  
+pN.Q                        -1.108e-01  1.115e+00  -0.099   0.9209  
+pN.C                        -7.391e-01  7.045e-01  -1.049   0.2941  
+Stage_pTNM_8th.L            -8.248e+00  3.368e+03  -0.002   0.9980  
+Stage_pTNM_8th.Q             1.067e+01  3.469e+03   0.003   0.9975  
+Stage_pTNM_8th.C            -1.006e+01  2.902e+03  -0.003   0.9972  
+Stage_pTNM_8th^4             6.719e+00  2.041e+03   0.003   0.9974  
+Stage_pTNM_8th^5            -3.688e+00  1.206e+03  -0.003   0.9976  
+Stage_pTNM_8th^6             1.090e+00  5.863e+02   0.002   0.9985  
+Stage_pTNM_8th^7             8.679e-02  2.227e+02   0.000   0.9997  
+Stage_pTNM_8th^8             7.886e-01  5.750e+01   0.014   0.9891  
+Thoracic.lymphadenectomy2    3.546e+00  2.305e+00   1.538   0.1239  
+overall_N_harvested_thorax  -1.768e-01  7.044e-02  -2.510   0.0121 *
+overall_N_positive_thorax    4.771e-01  2.141e-01   2.228   0.0259 *
+overall_N_harvested_abdomen -6.642e-03  3.838e-02  -0.173   0.8626  
+overall_N_positive_abdomen   6.142e-02  1.527e-01   0.402   0.6876  
+radicality1                 -1.827e+01  3.499e+03  -0.005   0.9958  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 185.65  on 150  degrees of freedom
+Residual deviance: 133.20  on 103  degrees of freedom
+AIC: 229.2
+
+Number of Fisher Scoring iterations: 17
+
+
+Odds Ratio con IC 95%:
+                                      OR IC_2.5       IC_97.5 p_value
+(Intercept)                 0.000000e+00  0.000           Inf  0.9970
+Sex1                        1.309000e+00  0.309  5.538000e+00  0.7147
+Age                         9.950000e-01  0.913  1.084000e+00  0.9126
+BMI                         9.750000e-01  0.843  1.128000e+00  0.7354
+CCI.L                       9.270000e-01  0.000           Inf  1.0000
+CCI.Q                       0.000000e+00  0.000           Inf  0.9964
+CCI.C                       5.991000e+00  0.000           Inf  0.9995
+CCI^4                       0.000000e+00  0.000           Inf  0.9965
+CCI^5                       3.140000e+00  0.000           Inf  0.9991
+CCI^6                       9.200000e-02  0.000           Inf  0.9956
+CCI^7                       3.330000e-01  0.000 3.355350e+102  0.9927
+ASA_grade.L                 1.361948e+11  0.000           Inf  0.9961
+ASA_grade.Q                 9.373000e+00  0.000           Inf  0.9995
+ASA_grade.C                 3.750137e+03  0.000           Inf  0.9962
+cT.L                        0.000000e+00  0.000           Inf  0.9969
+cT.Q                        0.000000e+00  0.000           Inf  0.9970
+cT.C                        1.200000e-02  0.000           Inf  0.9966
+cN.L                        2.840000e-01  0.086  9.360000e-01  0.0386
+Tumor_histology2            4.200000e-01  0.062  2.849000e+00  0.3746
+CT.CRT.no1                  3.804000e+00  0.306  4.736700e+01  0.2991
+CT.CRT.no2                  2.487000e+00  0.409  1.511500e+01  0.3225
+Type_.of_MIE_thorax2        5.900000e-01  0.123  2.839000e+00  0.5106
+conversion_thorax1          3.293000e+00  0.201  5.390400e+01  0.4034
+conversion_abdomen1         0.000000e+00  0.000           Inf  0.9983
+Anastomosis2                1.083956e+09  0.000           Inf  0.9975
+Anastomosis3                4.280000e-01  0.067  2.718000e+00  0.3679
+Total_Duration_.min.        1.003000e+00  0.996  1.010000e+00  0.3824
+pT.L                        0.000000e+00  0.000           Inf  0.9966
+pT.Q                        0.000000e+00  0.000           Inf  0.9967
+pT.C                        5.000000e-03  0.000           Inf  0.9970
+pT^4                        9.200000e-02  0.000           Inf  0.9965
+pN.L                        1.290000e-01  0.008  1.949000e+00  0.1392
+pN.Q                        8.950000e-01  0.101  7.958000e+00  0.9209
+pN.C                        4.780000e-01  0.120  1.900000e+00  0.2941
+Stage_pTNM_8th.L            0.000000e+00  0.000           Inf  0.9980
+Stage_pTNM_8th.Q            4.292596e+04  0.000           Inf  0.9975
+Stage_pTNM_8th.C            0.000000e+00  0.000           Inf  0.9972
+Stage_pTNM_8th^4            8.278420e+02  0.000           Inf  0.9974
+Stage_pTNM_8th^5            2.500000e-02  0.000           Inf  0.9976
+Stage_pTNM_8th^6            2.974000e+00  0.000           Inf  0.9985
+Stage_pTNM_8th^7            1.091000e+00  0.000 3.839478e+189  0.9997
+Stage_pTNM_8th^8            2.200000e+00  0.000  1.941404e+49  0.9891
+Thoracic.lymphadenectomy2   3.467700e+01  0.379  3.176927e+03  0.1239
+overall_N_harvested_thorax  8.380000e-01  0.730  9.620000e-01  0.0121
+overall_N_positive_thorax   1.611000e+00  1.059  2.452000e+00  0.0259
+overall_N_harvested_abdomen 9.930000e-01  0.921  1.071000e+00  0.8626
+overall_N_positive_abdomen  1.063000e+00  0.788  1.434000e+00  0.6876
+radicality1                 0.000000e+00  0.000           Inf  0.9958
+
+Pseudo-R² McFadden : 0.2825
+AUC (test set)     : 0.484
+Sensitività        : 0.632
+Specificità        : 0.477
+
+Matrice di confusione:
+          Reference
+Prediction  0  1
+         0 21  7
+         1 23 12
+
+── LASSO (CV 10-fold, lambda.min) ──────────────────────
+Variabili selezionate:
+1 x 1 sparse Matrix of class "dgCMatrix"
+            lambda.min
+(Intercept)    -0.8253
+
+AUC (test set) : 0.500
+Sensitività    : 1.000
+Specificità    : 0.000
+
+Matrice di confusione:
+          Reference
+Prediction  0  1
+         0  0  0
+         1 44 19
+
+============================================================
+ SENSITIVITÀ: PRE-OP SENZA BMI
+============================================================
+
+Logistica senza BMI — AUC: 0.626  (con BMI: 0.624)
+Differenza AUC: 0.002 (BMI non aggiunge potere predittivo rilevante)
+
+============================================================
+ CONFRONTO FINALE
+============================================================
+
+        Features Modello   AUC Bal_Acc Sensitività Specificità    F1
+          Pre-op      rf 0.542   0.343       0.368       0.318 0.250
+          Pre-op   logit 0.624   0.297       0.526       0.068 0.286
+          Pre-op   lasso 0.536   0.419       0.474       0.364 0.321
+       Pre+Intra      rf 0.565   0.607       0.737       0.477 0.500
+       Pre+Intra   logit 0.484   0.554       0.632       0.477 0.444
+       Pre+Intra   lasso 0.500   0.500       1.000       0.000 0.463
+ Pre-op (no BMI)      rf 0.548   0.321       0.368       0.273 0.241
+ Pre-op (no BMI)   logit 0.626   0.331       0.526       0.136 0.299
+ Pre-op (no BMI)   lasso 0.500   0.500       1.000       0.000 0.463
