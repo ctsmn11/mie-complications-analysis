@@ -14,11 +14,16 @@
 .Rproj.user/
 *.Rproj
 
-# ── Generated plots and output ────────────────────────────────────
+# ── Generated plots and output (root-level, from old scripts) ─────
 Rplot*.png
 Rplots.pdf
 *.html
 *.txt
+
+# ── Clean output folder is tracked ───────────────────────────────
+!output/
+!output/*.png
+!output/*.csv
 
 # ── Original exploratory scripts (superseded by analysis_clean.R) ─
 1.R

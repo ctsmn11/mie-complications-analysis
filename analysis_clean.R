@@ -724,3 +724,49 @@ if (!is.null(results_lasso_driven)) {
   cat("\nVariabili selezionate da LASSO data-driven:\n")
   cat(paste(results_lasso_driven$selected_vars, collapse = ", "), "\n")
 }
+
+# ============================================================
+# 11. SALVATAGGIO OUTPUT
+# ============================================================
+
+dir.create("output", showWarnings = FALSE)
+
+# Tabella risultati in CSV
+write.csv(summary_table, "output/results.csv", row.names = FALSE)
+cat("\nSalvato: output/results.csv\n")
+
+# Curve ROC — una figura per feature set
+save_roc_plot <- function(results, label, filename) {
+  png(filename, width = 800, height = 600, res = 120)
+  ev <- results$rf$eval
+  plot(ev$roc, col = "steelblue", lwd = 2,
+       main = paste("Curve ROC —", label))
+  lines(results$lasso$eval$roc, col = "firebrick", lwd = 2)
+  if (!is.null(results$logit$eval))
+    lines(results$logit$eval$roc, col = "forestgreen", lwd = 2)
+  legend("bottomright",
+         c(sprintf("Random Forest (AUC = %.2f)", ev$auc),
+           sprintf("LASSO         (AUC = %.2f)", results$lasso$eval$auc),
+           sprintf("Logistica     (AUC = %.2f)", results$logit$eval$auc)),
+         col = c("steelblue", "firebrick", "forestgreen"),
+         lwd = 2, bty = "n")
+  dev.off()
+  cat("Salvato:", filename, "\n")
+}
+
+save_roc_plot(results_pre_op,    "Pre-operatorio",      "output/roc_pre_op.png")
+save_roc_plot(results_pre_intra, "Pre+Intra-operatorio","output/roc_pre_intra.png")
+
+# Importanza variabili RF — pre-op
+png("output/varimp_pre_op.png", width = 800, height = 600, res = 120)
+varImpPlot(results_pre_op$rf$model$finalModel,
+           n.var = 10, main = "Importanza variabili — Pre-operatorio")
+dev.off()
+cat("Salvato: output/varimp_pre_op.png\n")
+
+# Importanza variabili RF — pre+intra-op
+png("output/varimp_pre_intra.png", width = 800, height = 600, res = 120)
+varImpPlot(results_pre_intra$rf$model$finalModel,
+           n.var = 10, main = "Importanza variabili — Pre+Intra-operatorio")
+dev.off()
+cat("Salvato: output/varimp_pre_intra.png\n")
