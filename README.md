@@ -37,18 +37,34 @@ The goal is to predict severe postoperative complications (Clavien-Dindo ≥ III
 
 ---
 
-## Key findings
+## Results
 
-With correct methodology (no data leakage, hyperparameter tuning on training only):
+| Feature set | Model | AUC | Balanced Acc | Sensitivity | Specificity |
+|-------------|-------|-----|-------------|-------------|-------------|
+| Pre-op | Logistic | 0.624 | 0.297 | 0.526 | 0.068 |
+| Pre-op | LASSO | 0.536 | 0.419 | 0.474 | 0.364 |
+| Pre-op | RF | 0.542 | 0.343 | 0.368 | 0.318 |
+| Pre+Intra | RF | 0.565 | 0.607 | 0.737 | 0.477 |
+| Pre+Intra | Logistic | 0.484 | 0.554 | 0.632 | 0.477 |
+| Pre-op (no BMI) | Logistic | 0.626 | 0.331 | 0.526 | 0.136 |
 
-| Feature set | Best model | AUC | 95% CI |
-|-------------|------------|-----|--------|
-| Pre-operative | Logistic | 0.62 | 0.46 – 0.79 |
-| Pre + intra-operative | RF | 0.57 | — |
+Full model summaries, odds ratios, confusion matrices and LASSO coefficients are in [`output/model_summaries.txt`](output/model_summaries.txt).
 
-All confidence intervals include 0.5, indicating that **214 patients are insufficient to build a reliable predictive model** with this number of predictors. The LASSO data-driven analysis selects zero variables from the full candidate set, consistent with this conclusion.
+---
 
-The BMI sensitivity analysis shows virtually no change in AUC when BMI is excluded (0.624 → 0.626), despite BMI being the top-ranked variable by RF importance — suggesting its apparent importance in naive analyses was an artefact of imputation leakage.
+## Conclusions
+
+**1. The dataset is underpowered for this prediction task.**
+With 214 patients and 20+ candidate predictors, no model achieves clinically useful performance. All AUC confidence intervals include 0.5 — the null hypothesis of no discriminatory ability cannot be rejected. LASSO applied to the full candidate set consistently selects zero variables, confirming the absence of a detectable stable signal. A sample of at least 500–800 patients would be needed to estimate reliable predictive models for this outcome.
+
+**2. The only consistent signal is clinical lymph node staging (cN).**
+`cN` emerges across models and feature sets: selected by LASSO in the pre-op set; borderline significant in pre-op logistic regression (p = 0.053); significant in pre+intra-op logistic regression (p = 0.039). However, the direction is counterintuitive — cN-positive patients show *lower* odds of severe complications (OR ≈ 0.28–0.41). This is likely mediated by neoadjuvant therapy: cN-positive patients more frequently receive pre-operative chemo-radiotherapy, which reduces local tumour bulk and may facilitate a less complicated surgical procedure. The dataset does not have sufficient power to separate the direct effect of lymph node staging from this confounding pathway.
+
+**3. BMI apparent importance was an artefact.**
+BMI ranked as the top variable by RF importance in naive analyses. Removing it from the pre-operative model changes AUC by 0.002 (0.624 → 0.626). Its apparent importance arose because the original imputation pipeline used post-operative outcome variables to estimate missing BMI values, creating data leakage.
+
+**4. In the pre+intra-operative model, lymph node harvest variables carry signal.**
+`overall_N_harvested_thorax` (p = 0.012) and `overall_N_positive_thorax` (p = 0.026) are significant in the logistic model with the full feature set. More thoracic lymph nodes harvested is associated with lower complication risk (proxy for surgical quality); more positive nodes found is associated with higher risk (disease burden). These are intra-operative variables and therefore not useful for pre-surgical decision making.
 
 ---
 
